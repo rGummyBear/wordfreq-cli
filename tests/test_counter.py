@@ -29,6 +29,10 @@ class FrequencyResultTests(unittest.TestCase):
         result = FrequencyResult(counts=Counter({'alpha': 1}))
         self.assertEqual(result.top(0), [])
 
+    def test_top_returns_all_when_limit_is_large(self):
+        result = FrequencyResult(counts=Counter({'alpha': 1, 'beta': 1}))
+        self.assertEqual(len(result.top(10)), 2)
+
 
 class CountFilesTests(unittest.TestCase):
     def test_counts_across_files(self):
